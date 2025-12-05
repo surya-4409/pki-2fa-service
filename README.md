@@ -39,7 +39,7 @@ A production-ready, containerized microservice that implements Two-Factor Authen
 ## ⚙ Setup & Installation
 
 1.  *Clone the Repository*
-    bash
+    ```bash
     git clone https://github.com/surya-4409/pki-2fa-service.git
     cd pki-2fa-service
     
@@ -58,7 +58,7 @@ A production-ready, containerized microservice that implements Two-Factor Authen
 4.  *Verify Container Status*
     bash
     docker ps
-    # Status should be 'Up' for docker-23P31A05H8
+    # Status should be 'Up' for pki-2fa-service
     
 
 ---
@@ -71,7 +71,7 @@ The service exposes the following REST endpoints on *Port 8080*.
 Decrypts the encrypted seed and stores it persistently.
 * *Endpoint:* POST /decrypt-seed
 * *Example Request:*
-    bash
+    ```bash
     curl -X POST http://localhost:8080/decrypt-seed \
       -H "Content-Type: application/json" \
       -d "{\"encrypted_seed\": \"$(cat encrypted_seed.txt)\"}"
@@ -82,7 +82,7 @@ Decrypts the encrypted seed and stores it persistently.
 Generates a current TOTP code based on the stored seed.
 * *Endpoint:* GET /generate-2fa
 * *Example Request:*
-    bash
+    ```bash
     curl http://localhost:8080/generate-2fa
     
 * *Success Response:* {"code": "123456", "valid_for": 28}
@@ -91,7 +91,7 @@ Generates a current TOTP code based on the stored seed.
 Verifies a user-provided code with a tolerance of ±30 seconds (1 period).
 * *Endpoint:* POST /verify-2fa
 * *Example Request:*
-    bash
+    ```bash
     curl -X POST http://localhost:8080/verify-2fa \
       -H "Content-Type: application/json" \
       -d '{"code": "123456"}'
